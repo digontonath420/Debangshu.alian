@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devangshu (@master alien) — Portfolio</title>
+  <meta name="description" content="Devangshu (@master alien) — Game Developer, 2D Animator & Aspiring DevOps Engineer from Tripura, India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0B0D14',
+            surface: '#121520',
+            elevated: '#181C2B',
+            borderMuted: '#242A40',
+            periwinkle: '#818CF8',
+            lavender: '#A78BFA',
+            softLilac: '#C4B5FD',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #0B0D14;
+      --bg-surface: #121520;
+      --bg-elevated: #181C2B;
+      --border-subtle: rgba(167, 139, 250, 0.14);
+      --border-hover: rgba(167, 139, 250, 0.34);
+      --accent-primary: #818CF8;
+      --accent-secondary: #A78BFA;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(129, 140, 248, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(167, 139, 250, 0.08), transparent 45%);
+    }
+
+    .glass-card {
+      background: rgba(18, 21, 32, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .banner-mesh {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(129, 140, 248, 0.42), transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.36), transparent 55%),
+        linear-gradient(135deg, #161A2C 0%, #1F2442 50%, #141829 100%);
+      background-size: 160% 160%;
+      animation: meshDrift 14s ease infinite;
+    }
+
+    @keyframes meshDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Smooth Accordion Folder Transition */
+    .folder-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folder-item.open .folder-content {
+      grid-template-rows: 1fr;
+    }
+
+    .folder-inner {
+      overflow: hidden;
+    }
+
+    .folder-chevron {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folder-item.open .folder-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242A40;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #818CF8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-periwinkle/30 selection:text-softLilac">
+
+  <main class="max-w-xl mx-auto px-4 pt-6 pb-14 space-y-3.5">
+
+    <!-- Profile Card -->
+    <section class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+      <!-- Banner -->
+      <div id="profileBanner" class="h-28 sm:h-32 w-full banner-mesh relative bg-cover bg-center border-b border-white/5">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121520] via-transparent to-transparent opacity-85"></div>
+      </div>
+
+      <!-- Identity Row -->
+      <div class="px-5 pb-5 relative">
+        <div class="flex items-end justify-between -mt-11 mb-3">
+          <!-- Avatar with Discord-like Status Ring -->
+          <div id="secretTrigger" class="relative group cursor-pointer select-none">
+            <div class="w-20 h-20 rounded-full p-1 bg-[#121520] ring-2 ring-periwinkle/50 shadow-lg">
+              <img id="profileAvatar" src="" alt="Devangshu" class="w-full h-full rounded-full object-cover bg-elevated" />
+            </div>
+            <!-- Minimalist Alien Vector Badge -->
+            <span class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-[#121520] border border-periwinkle/40 flex items-center justify-center text-softLilac shadow">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C7.5 2 4 5.6 4 10.2c0 4.8 4.4 9.8 8 11.8 3.6-2 8-7 8-11.8C20 5.6 16.5 2 12 2Z"/>
+                <ellipse cx="9" cy="11.5" rx="1.6" ry="2.2" transform="rotate(-18 9 11.5)"/>
+                <ellipse cx="15" cy="11.5" rx="1.6" ry="2.2" transform="rotate(18 15 11.5)"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-elevated/90 border border-periwinkle/20 text-xs font-medium text-softLilac">
+            <span class="w-2 h-2 rounded-full bg-periwinkle animate-pulse"></span>
+            <span id="profileStatus">Making games just for fun</span>
+          </div>
+        </div>
+
+        <!-- Name & Handle -->
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="profileName" class="text-lg font-bold tracking-tight text-white">Devangshu</h1>
+            <span id="profileHandle" class="text-xs font-mono px-2 py-0.5 rounded-md bg-periwinkle/15 text-softLilac border border-periwinkle/25">@master alien</span>
+          </div>
+          <p id="profileBio" class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+            Game Developer, 2D Animator &amp; Aspiring DevOps Engineer
+          </p>
+        </div>
+
+        <!-- Quick Meta Pills -->
+        <div class="flex flex-wrap items-center gap-2 mt-3.5 pt-3.5 border-t border-white/5 text-[11px] text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-elevated border border-white/5">
+            <svg class="w-3.5 h-3.5 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+            <span id="metaLocation">Tripura, India</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-elevated border border-white/5">
+            <svg class="w-3.5 h-3.5 text-lavender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span id="metaCollege">Dharmanagar Degree College</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Folders Container -->
+    <div class="space-y-2.5">
+
+      <!-- Folder 1: Games & Web Apps -->
+      <div class="folder-item open glass-card rounded-2xl overflow-hidden" data-folder="projects">
+        <button type="button" onclick="toggleFolder(this)" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-periwinkle/15 border border-periwinkle/25 flex items-center justify-center text-periwinkle">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="4"/>
+                <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold text-white">Games &amp; Web Apps</h2>
+              <p id="projectsCountLabel" class="text-[11px] font-mono text-slate-400">3 Builds</p>
+            </div>
+          </div>
+          <svg class="folder-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="folder-content">
+          <div class="folder-inner">
+            <div id="projectsList" class="px-4 pb-4 pt-1 space-y-2.5 border-t border-white/5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 2: YouTube Channels -->
+      <div class="folder-item glass-card rounded-2xl overflow-hidden" data-folder="channels">
+        <button type="button" onclick="toggleFolder(this)" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-lavender/15 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="4"/>
+                <polygon points="10 9 15 12 10 15 10 9"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold text-white">YouTube Channels</h2>
+              <p id="channelsCountLabel" class="text-[11px] font-mono text-slate-400">2 Channels</p>
+            </div>
+          </div>
+          <svg class="folder-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="folder-content">
+          <div class="folder-inner">
+            <div id="channelsList" class="px-4 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-white/5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 3: Skills & DevOps Roadmap -->
+      <div class="folder-item glass-card rounded-2xl overflow-hidden" data-folder="skills">
+        <button type="button" onclick="toggleFolder(this)" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-softLilac/15 border border-softLilac/25 flex items-center justify-center text-softLilac">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold text-white">Skills &amp; Roadmap</h2>
+              <p id="skillsCountLabel" class="text-[11px] font-mono text-slate-400">Stack &amp; Learning</p>
+            </div>
+          </div>
+          <svg class="folder-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="folder-content">
+          <div class="folder-inner">
+            <div id="skillsList" class="px-4 pb-4 pt-2 flex flex-wrap gap-2 border-t border-white/5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Folder 4: Education & Background -->
+      <div class="folder-item glass-card rounded-2xl overflow-hidden" data-folder="about">
+        <button type="button" onclick="toggleFolder(this)" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-periwinkle/15 border border-periwinkle/25 flex items-center justify-center text-periwinkle">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold text-white">Education &amp; Interests</h2>
+              <p class="text-[11px] font-mono text-slate-400">Academic &amp; Creative</p>
+            </div>
+          </div>
+          <svg class="folder-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="folder-content">
+          <div class="folder-inner">
+            <div id="aboutContent" class="px-4 pb-4 pt-2 space-y-2.5 border-t border-white/5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Minimal Footer with Discreet Owner Lock -->
+    <footer class="pt-4 flex items-center justify-between text-[11px] font-mono text-slate-500 px-1">
+      <span>@master alien</span>
+      <button type="button" onclick="openAuthModal()" aria-label="Owner Access" class="p-1.5 rounded-lg text-slate-600 hover:text-periwinkle hover:bg-elevated transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Passcode Modal (Private Access Only) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-xs rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Owner Verification</h3>
+        <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="verifyPasscode(event)" class="space-y-3">
+        <input id="passcodeInput" type="password" placeholder="Passcode" autocomplete="off"
+          class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-sm text-white focus:outline-none focus:border-periwinkle font-mono" />
+        <p id="authError" class="text-[11px] text-rose-400 hidden">Invalid passcode</p>
+        <button type="submit" class="w-full py-2 rounded-xl bg-periwinkle hover:bg-lavender text-canvas font-semibold text-xs transition">
+          Unlock Console
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Private Owner Console Drawer -->
+  <div id="ownerDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-surface border-l border-borderMuted h-full flex flex-col overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-borderMuted flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-periwinkle"></span>
+          <h3 class="text-sm font-semibold text-white">Owner Console</h3>
+        </div>
+        <button type="button" onclick="closeOwnerDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-elevated">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
+
+        <!-- Profile & Media -->
+        <div class="space-y-3">
+          <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">Identity &amp; Media</h4>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">Display Name</label>
+              <input id="editName" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Handle</label>
+              <input id="editHandle" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Status Line</label>
+            <input id="editStatus" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Headline Bio</label>
+            <input id="editBio" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">DP Image URL</label>
+              <input id="editAvatarUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Banner Image URL</label>
+              <input id="editBannerUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Games & APK Manager -->
+        <div class="space-y-3 pt-4 border-t border-borderMuted">
+          <div class="flex items-center justify-between">
+            <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">Games &amp; APK Links</h4>
+            <button type="button" onclick="addProjectRow()" class="px-2.5 py-1 rounded-lg bg-periwinkle/15 text-softLilac border border-periwinkle/30 hover:bg-periwinkle/25 font-medium">
+              + Add Build
+            </button>
+          </div>
+          <div id="editProjectsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Skills Manager -->
+        <div class="space-y-3 pt-4 border-t border-borderMuted">
+          <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">Skills &amp; Roadmap</h4>
+          <div class="flex gap-2">
+            <input id="newSkillName" type="text" placeholder="Skill (e.g. C++, Java)" class="flex-1 px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            <select id="newSkillLevel" class="px-2.5 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none">
+              <option value="Core">Core</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Target">Target</option>
+            </select>
+            <button type="button" onclick="addSkillItem()" class="px-3 py-2 rounded-xl bg-periwinkle text-canvas font-semibold">Add</button>
+          </div>
+          <div id="editSkillsContainer" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Passcode Update -->
+        <div class="space-y-2 pt-4 border-t border-borderMuted">
+          <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">Security</h4>
+          <input id="editPasscode" type="text" placeholder="Owner Passcode" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white font-mono focus:border-periwinkle outline-none" />
+        </div>
+      </div>
+
+      <!-- Drawer Footer Actions -->
+      <div class="p-4 border-t border-borderMuted bg-canvas/80 space-y-2">
+        <button type="button" onclick="saveConsoleChanges()" class="w-full py-2.5 rounded-xl bg-periwinkle hover:bg-lavender text-canvas font-semibold text-xs transition">
+          Apply Changes
+        </button>
+        <button type="button" onclick="exportStandaloneHTML()" class="w-full py-2.5 rounded-xl bg-elevated hover:bg-borderMuted text-softLilac border border-periwinkle/25 font-medium text-xs transition">
+          Download Standalone index.html
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script id="portfolio-state" type="application/json">
+  {
+    "passcode": "alien2026",
+    "profile": {
+      "name": "Devangshu",
+      "handle": "@master alien",
+      "status": "Making games just for fun",
+      "bio": "Game Developer, 2D Animator & Aspiring DevOps Engineer",
+      "location": "Tripura, India",
+      "college": "Dharmanagar Degree College",
+      "school": "Krishnapur HS School",
+      "interests": ["2D Animation", "Game Development", "Coding"],
+      "avatarUrl": "",
+      "bannerUrl": ""
+    },
+    "projects": [
+      {
+        "title": "KHS 24 Cricket",
+        "tag": "2D Cricket Game",
+        "status": "Live",
+        "description": "Browser-based cricket game with custom fielding mechanics and audio feedback.",
+        "playUrl": "https://digontonath420.github.io/K-HS-S24/",
+        "apkUrl": ""
+      },
+      {
+        "title": "TARA",
+        "tag": "2D Action Game",
+        "status": "In Development",
+        "description": "Fast-paced 2D mobile action shooter featuring Indian city arenas.",
+        "playUrl": "",
+        "apkUrl": ""
+      },
+      {
+        "title": "Audio Transcriber",
+        "tag": "Web Utility",
+        "status": "Prototype",
+        "description": "Upload audio tracks and extract clean text transcripts directly in browser.",
+        "playUrl": "",
+        "apkUrl": ""
+      }
+    ],
+    "channels": [
+      {
+        "name": "master alien",
+        "role": "2D Animation & Storyboards",
+        "url": "https://youtube.com/@master-alian?si=8kONnQiCLwAkurKY"
+      },
+      {
+        "name": "Debangshu Vlogs",
+        "role": "Daily Vlogs & Updates",
+        "url": "https://youtube.com/@debangshuooppp?si=8Y-3Op_lcQhYaJMg"
+      }
+    ],
+    "skills": [
+      { "name": "HTML5", "level": "Beginner" },
+      { "name": "CSS3", "level": "Beginner" },
+      { "name": "JavaScript", "level": "Beginner" },
+      { "name": "2D Animation", "level": "Core" },
+      { "name": "DevOps", "level": "Target" }
+    ]
+  }
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'devangshu_portfolio_v2';
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1E233A"/>
+            <stop offset="100%" stop-color="#121520"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#g)"/>
+        <path d="M60 22c-20 0-35 16-35 36.5C25 80 44.5 101 60 109c15.5-8 35-29 35-50.5C95 38 80 22 60 22z" fill="#818CF8" fill-opacity="0.22" stroke="#A78BFA" stroke-width="3"/>
+        <ellipse cx="47" cy="62" rx="7" ry="10" transform="rotate(-18 47 62)" fill="#C4B5FD"/>
+        <ellipse cx="73" cy="62" rx="7" ry="10" transform="rotate(18 73 62)" fill="#C4B5FD"/>
+      </svg>
+    `);
+
+    let state = loadState();
+    let isUnlocked = false;
+
+    function loadState() {
+      const embedded = JSON.parse(document.getElementById('portfolio-state').textContent);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? { ...embedded, ...JSON.parse(saved) } : embedded;
+      } catch (e) {
+        return embedded;
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function toggleFolder(btn) {
+      const item = btn.closest('.folder-item');
+      item.classList.toggle('open');
+    }
+
+    function renderPortfolio() {
+      const { profile, projects, channels, skills } = state;
+
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profileHandle').textContent = profile.handle;
+      document.getElementById('profileStatus').textContent = profile.status;
+      document.getElementById('profileBio').textContent = profile.bio;
+      document.getElementById('metaLocation').textContent = profile.location;
+      document.getElementById('metaCollege').textContent = profile.college;
+
+      const avatarEl = document.getElementById('profileAvatar');
+      avatarEl.src = profile.avatarUrl && profile.avatarUrl.trim() ? profile.avatarUrl : DEFAULT_AVATAR;
+
+      const bannerEl = document.getElementById('profileBanner');
+      if (profile.bannerUrl && profile.bannerUrl.trim()) {
+        bannerEl.style.backgroundImage = `url('${profile.bannerUrl}')`;
+      } else {
+        bannerEl.style.backgroundImage = '';
+      }
+
+      // Render Games & Web Apps
+      document.getElementById('projectsCountLabel').textContent = `${projects.length} ${projects.length === 1 ? 'Build' : 'Builds'}`;
+      const projectsList = document.getElementById('projectsList');
+      projectsList.innerHTML = projects.map(proj => {
+        const hasPlay = proj.playUrl && proj.playUrl.trim() !== '';
+        const hasApk = proj.apkUrl && proj.apkUrl.trim() !== '';
+
+        const playBtn = hasPlay
+          ? `<a href="${escapeAttr(proj.playUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-periwinkle text-canvas font-semibold text-[11px] hover:bg-softLilac transition">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Play
+            </a>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-elevated text-slate-500 border border-white/5 text-[11px] font-mono cursor-default">
+              Soon
+            </span>`;
+
+        const apkBtn = hasApk
+          ? `<a href="${escapeAttr(proj.apkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-elevated text-softLilac border border-periwinkle/30 hover:border-periwinkle text-[11px] font-medium transition">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              APK
+            </a>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-canvas/60 text-slate-500 border border-white/5 text-[11px] font-mono cursor-default">
+              APK Pending
+            </span>`;
+
+        return `
+          <div class="p-3.5 rounded-xl bg-elevated/70 border border-white/5 hover:border-periwinkle/30 transition space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(proj.title)}</h3>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-periwinkle/10 text-softLilac border border-periwinkle/20">${escapeHtml(proj.tag)}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${escapeHtml(proj.description)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              ${playBtn}
+              ${apkBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render YouTube Channels
+      document.getElementById('channelsCountLabel').textContent = `${channels.length} Channels`;
+      document.getElementById('channelsList').innerHTML = channels.map(ch => `
+        <a href="${escapeAttr(ch.url)}" target="_blank" rel="noopener noreferrer"
+           class="group p-3 rounded-xl bg-elevated/70 border border-white/5 hover:border-lavender/40 transition flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-white truncate group-hover:text-softLilac transition">${escapeHtml(ch.name)}</p>
+            <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(ch.role)}</p>
+          </div>
+          <svg class="w-4 h-4 text-slate-500 group-hover:text-lavender shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      `).join('');
+
+      // Render Skills
+      document.getElementById('skillsCountLabel').textContent = `${skills.length} Tracked`;
+      document.getElementById('skillsList').innerHTML = skills.map(sk => `
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-elevated border border-periwinkle/20 text-xs">
+          <span class="font-medium text-white">${escapeHtml(sk.name)}</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-periwinkle/15 text-softLilac">${escapeHtml(sk.level)}</span>
+        </div>
+      `).join('');
+
+      // Render Education & Interests
+      document.getElementById('aboutContent').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-3 rounded-xl bg-elevated/70 border border-white/5">
+            <span class="text-[10px] font-mono uppercase text-slate-500">College</span>
+            <p class="text-slate-200 font-medium mt-0.5">${escapeHtml(profile.college)}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-elevated/70 border border-white/5">
+            <span class="text-[10px] font-mono uppercase text-slate-500">Schooling</span>
+            <p class="text-slate-200 font-medium mt-0.5">${escapeHtml(profile.school)}</p>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-elevated/70 border border-white/5 flex items-center justify-between flex-wrap gap-2">
+          <span class="text-[10px] font-mono uppercase text-slate-500">Interests</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${profile.interests.map(i => `<span class="px-2 py-0.5 rounded-md bg-periwinkle/10 text-softLilac border border-periwinkle/20 text-[11px]">${escapeHtml(i)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Secret Triggers (Triple tap avatar or Ctrl+Shift+E or footer lock)
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('secretTrigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        openAuthModal();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 600);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        openAuthModal();
+      }
+    });
+
+    function openAuthModal() {
+      if (isUnlocked) {
+        openOwnerDrawer();
+        return;
+      }
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('authError').classList.add('hidden');
+      const input = document.getElementById('passcodeInput');
+      input.value = '';
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyPasscode(e) {
+      e.preventDefault();
+      const val = document.getElementById('passcodeInput').value;
+      if (val === state.passcode) {
+        isUnlocked = true;
+        closeAuthModal();
+        openOwnerDrawer();
+      } else {
+        document.getElementById('authError').classList.remove('hidden');
+      }
+    }
+
+    function openOwnerDrawer() {
+      populateOwnerForm();
+      const drawer = document.getElementById('ownerDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeOwnerDrawer() {
+      const drawer = document.getElementById('ownerDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function populateOwnerForm() {
+      document.getElementById('editName').value = state.profile.name;
+      document.getElementById('editHandle').value = state.profile.handle;
+      document.getElementById('editStatus').value = state.profile.status;
+      document.getElementById('editBio').value = state.profile.bio;
+      document.getElementById('editAvatarUrl').value = state.profile.avatarUrl || '';
+      document.getElementById('editBannerUrl').value = state.profile.bannerUrl || '';
+      document.getElementById('editPasscode').value = state.passcode;
+
+      renderEditProjects();
+      renderEditSkills();
+    }
+
+    function renderEditProjects() {
+      const container = document.getElementById('editProjectsContainer');
+      container.innerHTML = state.projects.map((p, idx) => `
+        <div class="p-3 rounded-xl bg-canvas border border-borderMuted space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(p.title)}" onchange="updateProjectField(${idx}, 'title', this.value)" placeholder="Title" class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-white outline-none" />
+            <input type="text" value="${escapeAttr(p.tag)}" onchange="updateProjectField(${idx}, 'tag', this.value)" placeholder="Tag" class="w-28 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-softLilac outline-none" />
+            <button type="button" onclick="removeProjectRow(${idx})" class="text-slate-500 hover:text-rose-400 px-1">×</button>
+          </div>
+          <input type="text" value="${escapeAttr(p.description)}" onchange="updateProjectField(${idx}, 'description', this.value)" placeholder="Short description" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-slate-300 outline-none" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeAttr(p.playUrl || '')}" onchange="updateProjectField(${idx}, 'playUrl', this.value)" placeholder="Web / Play URL" class="px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-white outline-none" />
+            <input type="text" value="${escapeAttr(p.apkUrl || '')}" onchange="updateProjectField(${idx}, 'apkUrl', this.value)" placeholder="APK Download URL" class="px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-white outline-none" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateProjectField(idx, key, val) {
+      state.projects[idx][key] = val;
+    }
+
+    function addProjectRow() {
+      state.projects.push({
+        title: 'New Build',
+        tag: 'Game',
+        status: 'In Development',
+        description: 'Project summary.',
+        playUrl: '',
+        apkUrl: ''
+      });
+      renderEditProjects();
+    }
+
+    function removeProjectRow(idx) {
+      state.projects.splice(idx, 1);
+      renderEditProjects();
+    }
+
+    function renderEditSkills() {
+      const container = document.getElementById('editSkillsContainer');
+      container.innerHTML = state.skills.map((s, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-canvas border border-borderMuted text-slate-200">
+          ${escapeHtml(s.name)} <span class="text-[10px] text-periwinkle">(${escapeHtml(s.level)})</span>
+          <button type="button" onclick="removeSkillItem(${idx})" class="text-slate-500 hover:text-rose-400 ml-1">×</button>
+        </span>
+      `).join('');
+    }
+
+    function addSkillItem() {
+      const nameInput = document.getElementById('newSkillName');
+      const levelSelect = document.getElementById('newSkillLevel');
+      const name = nameInput.value.trim();
+      if (!name) return;
+      state.skills.push({ name, level: levelSelect.value });
+      nameInput.value = '';
+      renderEditSkills();
+    }
+
+    function removeSkillItem(idx) {
+      state.skills.splice(idx, 1);
+      renderEditSkills();
+    }
+
+    function saveConsoleChanges() {
+      state.profile.name = document.getElementById('editName').value.trim() || 'Devangshu';
+      state.profile.handle = document.getElementById('editHandle').value.trim() || '@master alien';
+      state.profile.status = document.getElementById('editStatus').value.trim();
+      state.profile.bio = document.getElementById('editBio').value.trim();
+      state.profile.avatarUrl = document.getElementById('editAvatarUrl').value.trim();
+      state.profile.bannerUrl = document.getElementById('editBannerUrl').value.trim();
+      const newPass = document.getElementById('editPasscode').value.trim();
+      if (newPass) state.passcode = newPass;
+
+      persistState();
+      renderPortfolio();
+      closeOwnerDrawer();
+    }
+
+    function exportStandaloneHTML() {
+      saveConsoleChanges();
+      const docClone = document.documentElement.cloneNode(true);
+      const stateScript = docClone.querySelector('#portfolio-state');
+      stateScript.textContent = '\n  ' + JSON.stringify(state, null, 2) + '\n  ';
+      const drawer = docClone.querySelector('#ownerDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    renderPortfolio();
+  </script>
+</body>
+</html>
