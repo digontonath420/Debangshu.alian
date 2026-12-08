@@ -36,7 +36,7 @@
       --bg-surface: #121520;
       --bg-elevated: #181C2B;
       --border-subtle: rgba(167, 139, 250, 0.14);
-      --border-hover: rgba(167, 139, 250, 0.34);
+      --border-hover: rgba(167, 139, 250, 0.36);
       --accent-primary: #818CF8;
       --accent-secondary: #A78BFA;
     }
@@ -53,12 +53,12 @@
       min-height: 100vh;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 50% -10%, rgba(129, 140, 248, 0.14), transparent 55%),
-        radial-gradient(circle at 85% 90%, rgba(167, 139, 250, 0.08), transparent 45%);
+        radial-gradient(circle at 50% -10%, rgba(129, 140, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(167, 139, 250, 0.09), transparent 45%);
     }
 
     .glass-card {
-      background: rgba(18, 21, 32, 0.85);
+      background: rgba(18, 21, 32, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
@@ -83,7 +83,6 @@
       50% { background-position: 100% 50%; }
     }
 
-    /* Smooth Accordion Folder Transition */
     .folder-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -106,7 +105,6 @@
       transform: rotate(180deg);
     }
 
-    /* Subtle Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -129,20 +127,24 @@
 
     <!-- Profile Card -->
     <section class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
-      <!-- Banner -->
-      <div id="profileBanner" class="h-28 sm:h-32 w-full banner-mesh relative bg-cover bg-center border-b border-white/5">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#121520] via-transparent to-transparent opacity-85"></div>
+      <!-- Permanent / Dynamic Banner -->
+      <div id="profileBanner" class="h-32 sm:h-36 w-full banner-mesh relative bg-cover bg-center border-b border-white/5">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121520] via-[#121520]/35 to-black/25"></div>
       </div>
 
       <!-- Identity Row -->
       <div class="px-5 pb-5 relative">
-        <div class="flex items-end justify-between -mt-11 mb-3">
-          <!-- Avatar with Discord-like Status Ring -->
-          <div id="secretTrigger" class="relative group cursor-pointer select-none">
-            <div class="w-20 h-20 rounded-full p-1 bg-[#121520] ring-2 ring-periwinkle/50 shadow-lg">
-              <img id="profileAvatar" src="" alt="Devangshu" class="w-full h-full rounded-full object-cover bg-elevated" />
+        <div class="flex items-end justify-between -mt-12 mb-3 gap-2 flex-wrap">
+          <!-- Permanent / Dynamic DP -->
+          <div id="secretTrigger" title="Triple-tap for owner access" class="relative group cursor-pointer select-none">
+            <div class="w-20 h-20 rounded-full p-1 bg-[#121520] ring-2 ring-periwinkle/60 shadow-lg">
+              <img
+                id="profileAvatar"
+                src=""
+                alt="Devangshu"
+                class="w-full h-full rounded-full object-cover object-top bg-elevated"
+              />
             </div>
-            <!-- Minimalist Alien Vector Badge -->
             <span class="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full bg-[#121520] border border-periwinkle/40 flex items-center justify-center text-softLilac shadow">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2C7.5 2 4 5.6 4 10.2c0 4.8 4.4 9.8 8 11.8 3.6-2 8-7 8-11.8C20 5.6 16.5 2 12 2Z"/>
@@ -153,7 +155,7 @@
           </div>
 
           <!-- Status Pill -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-elevated/90 border border-periwinkle/20 text-xs font-medium text-softLilac">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-elevated/95 border border-periwinkle/25 text-xs font-medium text-softLilac">
             <span class="w-2 h-2 rounded-full bg-periwinkle animate-pulse"></span>
             <span id="profileStatus">Making games just for fun</span>
           </div>
@@ -206,7 +208,17 @@
         </button>
         <div class="folder-content">
           <div class="folder-inner">
-            <div id="projectsList" class="px-4 pb-4 pt-1 space-y-2.5 border-t border-white/5"></div>
+            <div class="px-4 pt-2.5 pb-1 border-t border-white/5 flex items-center justify-between gap-2 flex-wrap">
+              <div id="projectFilterBar" class="flex items-center gap-1.5 flex-wrap text-[11px]"></div>
+              <input
+                id="projectSearchInput"
+                type="text"
+                oninput="renderProjects()"
+                placeholder="Filter builds..."
+                class="px-2.5 py-1 rounded-lg bg-canvas/80 border border-borderMuted text-[11px] text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-periwinkle w-32 sm:w-36"
+              />
+            </div>
+            <div id="projectsList" class="px-4 pb-4 pt-2 space-y-2.5"></div>
           </div>
         </div>
       </div>
@@ -230,7 +242,7 @@
         </button>
         <div class="folder-content">
           <div class="folder-inner">
-            <div id="channelsList" class="px-4 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-white/5"></div>
+            <div id="channelsList" class="px-4 pb-4 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-white/5"></div>
           </div>
         </div>
       </div>
@@ -254,7 +266,7 @@
         </button>
         <div class="folder-content">
           <div class="folder-inner">
-            <div id="skillsList" class="px-4 pb-4 pt-2 flex flex-wrap gap-2 border-t border-white/5"></div>
+            <div id="skillsList" class="px-4 pb-4 pt-2.5 flex flex-wrap gap-2 border-t border-white/5"></div>
           </div>
         </div>
       </div>
@@ -278,7 +290,7 @@
         </button>
         <div class="folder-content">
           <div class="folder-inner">
-            <div id="aboutContent" class="px-4 pb-4 pt-2 space-y-2.5 border-t border-white/5 text-xs"></div>
+            <div id="aboutContent" class="px-4 pb-4 pt-2.5 space-y-2.5 border-t border-white/5 text-xs"></div>
           </div>
         </div>
       </div>
@@ -320,7 +332,6 @@
   <!-- Private Owner Console Drawer -->
   <div id="ownerDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
     <div class="w-full max-w-md bg-surface border-l border-borderMuted h-full flex flex-col overflow-hidden">
-      <!-- Drawer Header -->
       <div class="px-5 py-4 border-b border-borderMuted flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-periwinkle"></span>
@@ -331,9 +342,7 @@
         </button>
       </div>
 
-      <!-- Drawer Body -->
       <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
-
         <!-- Profile & Media -->
         <div class="space-y-3">
           <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">Identity &amp; Media</h4>
@@ -357,12 +366,26 @@
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-slate-400 mb-1">DP Image URL</label>
-              <input id="editAvatarUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+              <label class="block text-slate-400 mb-1">College</label>
+              <input id="editCollege" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
             </div>
             <div>
-              <label class="block text-slate-400 mb-1">Banner Image URL</label>
-              <input id="editBannerUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+              <label class="block text-slate-400 mb-1">Schooling</label>
+              <input id="editSchool" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Interests (comma separated)</label>
+            <input id="editInterests" type="text" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">DP Path / URL</label>
+              <input id="editAvatarUrl" type="text" placeholder="./assets/dp.png" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Banner Path / URL</label>
+              <input id="editBannerUrl" type="text" placeholder="./assets/banner.jpg" class="w-full px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
             </div>
           </div>
         </div>
@@ -378,11 +401,22 @@
           <div id="editProjectsContainer" class="space-y-3"></div>
         </div>
 
+        <!-- Channels Manager -->
+        <div class="space-y-3 pt-4 border-t border-borderMuted">
+          <div class="flex items-center justify-between">
+            <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">YouTube Channels</h4>
+            <button type="button" onclick="addChannelRow()" class="px-2.5 py-1 rounded-lg bg-lavender/15 text-softLilac border border-lavender/30 hover:bg-lavender/25 font-medium">
+              + Add Channel
+            </button>
+          </div>
+          <div id="editChannelsContainer" class="space-y-2.5"></div>
+        </div>
+
         <!-- Skills Manager -->
         <div class="space-y-3 pt-4 border-t border-borderMuted">
           <h4 class="font-mono uppercase tracking-wider text-[11px] text-softLilac">Skills &amp; Roadmap</h4>
           <div class="flex gap-2">
-            <input id="newSkillName" type="text" placeholder="Skill (e.g. C++, Java)" class="flex-1 px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
+            <input id="newSkillName" type="text" placeholder="Skill (e.g. Docker, Python)" class="flex-1 px-3 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none" />
             <select id="newSkillLevel" class="px-2.5 py-2 rounded-xl bg-canvas border border-borderMuted text-white focus:border-periwinkle outline-none">
               <option value="Core">Core</option>
               <option value="Beginner">Beginner</option>
@@ -400,14 +434,18 @@
         </div>
       </div>
 
-      <!-- Drawer Footer Actions -->
       <div class="p-4 border-t border-borderMuted bg-canvas/80 space-y-2">
         <button type="button" onclick="saveConsoleChanges()" class="w-full py-2.5 rounded-xl bg-periwinkle hover:bg-lavender text-canvas font-semibold text-xs transition">
           Apply Changes
         </button>
-        <button type="button" onclick="exportStandaloneHTML()" class="w-full py-2.5 rounded-xl bg-elevated hover:bg-borderMuted text-softLilac border border-periwinkle/25 font-medium text-xs transition">
-          Download Standalone index.html
-        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="resetToDefaults()" class="py-2 rounded-xl bg-elevated hover:bg-borderMuted text-slate-300 border border-white/10 font-medium text-xs transition">
+            Reset Defaults
+          </button>
+          <button type="button" onclick="exportStandaloneHTML()" class="py-2 rounded-xl bg-elevated hover:bg-borderMuted text-softLilac border border-periwinkle/25 font-medium text-xs transition">
+            Export index.html
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -424,8 +462,8 @@
       "college": "Dharmanagar Degree College",
       "school": "Krishnapur HS School",
       "interests": ["2D Animation", "Game Development", "Coding"],
-      "avatarUrl": "",
-      "bannerUrl": ""
+      "avatarUrl": "./assets/dp.png",
+      "bannerUrl": "./assets/banner.jpg"
     },
     "projects": [
       {
@@ -476,7 +514,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = 'devangshu_portfolio_v2';
+    const STORAGE_KEY = 'devangshu_portfolio_v3';
     const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
         <defs>
@@ -492,16 +530,40 @@
       </svg>
     `);
 
+    const EMBEDDED_STATE = JSON.parse(document.getElementById('portfolio-state').textContent);
     let state = loadState();
     let isUnlocked = false;
+    let activeProjectFilter = 'All';
+
+    function mergeState(base, override) {
+      if (!override || typeof override !== 'object') return structuredClone(base);
+      return {
+        passcode: override.passcode || base.passcode,
+        profile: {
+          ...base.profile,
+          ...(override.profile || {}),
+          avatarUrl: (override.profile && override.profile.avatarUrl && override.profile.avatarUrl.trim())
+            ? override.profile.avatarUrl.trim()
+            : base.profile.avatarUrl,
+          bannerUrl: (override.profile && override.profile.bannerUrl && override.profile.bannerUrl.trim())
+            ? override.profile.bannerUrl.trim()
+            : base.profile.bannerUrl,
+          interests: Array.isArray(override.profile?.interests) && override.profile.interests.length
+            ? override.profile.interests
+            : base.profile.interests
+        },
+        projects: Array.isArray(override.projects) ? override.projects : base.projects,
+        channels: Array.isArray(override.channels) ? override.channels : base.channels,
+        skills: Array.isArray(override.skills) ? override.skills : base.skills
+      };
+    }
 
     function loadState() {
-      const embedded = JSON.parse(document.getElementById('portfolio-state').textContent);
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? { ...embedded, ...JSON.parse(saved) } : embedded;
+        return mergeState(EMBEDDED_STATE, saved ? JSON.parse(saved) : null);
       } catch (e) {
-        return embedded;
+        return structuredClone(EMBEDDED_STATE);
       }
     }
 
@@ -511,35 +573,59 @@
       } catch (e) {}
     }
 
+    function resetToDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(EMBEDDED_STATE);
+      activeProjectFilter = 'All';
+      renderPortfolio();
+      populateOwnerForm();
+    }
+
     function toggleFolder(btn) {
       const item = btn.closest('.folder-item');
       item.classList.toggle('open');
     }
 
-    function renderPortfolio() {
-      const { profile, projects, channels, skills } = state;
+    function renderProjectFilters() {
+      const statuses = ['All', ...new Set(state.projects.map(p => p.status).filter(Boolean))];
+      const bar = document.getElementById('projectFilterBar');
+      bar.innerHTML = statuses.map(st => {
+        const active = st === activeProjectFilter;
+        return `<button type="button" onclick="setProjectFilter('${escapeAttr(st)}')" class="px-2 py-0.5 rounded-md font-mono transition ${
+          active
+            ? 'bg-periwinkle text-canvas font-semibold'
+            : 'bg-elevated text-slate-400 hover:text-white border border-white/5'
+        }">${escapeHtml(st)}</button>`;
+      }).join('');
+    }
 
-      document.getElementById('profileName').textContent = profile.name;
-      document.getElementById('profileHandle').textContent = profile.handle;
-      document.getElementById('profileStatus').textContent = profile.status;
-      document.getElementById('profileBio').textContent = profile.bio;
-      document.getElementById('metaLocation').textContent = profile.location;
-      document.getElementById('metaCollege').textContent = profile.college;
+    function setProjectFilter(status) {
+      activeProjectFilter = status;
+      renderProjectFilters();
+      renderProjects();
+    }
 
-      const avatarEl = document.getElementById('profileAvatar');
-      avatarEl.src = profile.avatarUrl && profile.avatarUrl.trim() ? profile.avatarUrl : DEFAULT_AVATAR;
+    function renderProjects() {
+      const { projects } = state;
+      document.getElementById('projectsCountLabel').textContent = `${projects.length} ${projects.length === 1 ? 'Build' : 'Builds'}`;
 
-      const bannerEl = document.getElementById('profileBanner');
-      if (profile.bannerUrl && profile.bannerUrl.trim()) {
-        bannerEl.style.backgroundImage = `url('${profile.bannerUrl}')`;
-      } else {
-        bannerEl.style.backgroundImage = '';
+      const query = (document.getElementById('projectSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = projects.filter(proj => {
+        const matchesStatus = activeProjectFilter === 'All' || proj.status === activeProjectFilter;
+        const matchesQuery = !query ||
+          (proj.title || '').toLowerCase().includes(query) ||
+          (proj.tag || '').toLowerCase().includes(query) ||
+          (proj.description || '').toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      const projectsList = document.getElementById('projectsList');
+      if (!filtered.length) {
+        projectsList.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center font-mono">No matching builds found.</p>`;
+        return;
       }
 
-      // Render Games & Web Apps
-      document.getElementById('projectsCountLabel').textContent = `${projects.length} ${projects.length === 1 ? 'Build' : 'Builds'}`;
-      const projectsList = document.getElementById('projectsList');
-      projectsList.innerHTML = projects.map(proj => {
+      projectsList.innerHTML = filtered.map(proj => {
         const hasPlay = proj.playUrl && proj.playUrl.trim() !== '';
         const hasApk = proj.apkUrl && proj.apkUrl.trim() !== '';
 
@@ -565,9 +651,10 @@
           <div class="p-3.5 rounded-xl bg-elevated/70 border border-white/5 hover:border-periwinkle/30 transition space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
                   <h3 class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(proj.title)}</h3>
                   <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-periwinkle/10 text-softLilac border border-periwinkle/20">${escapeHtml(proj.tag)}</span>
+                  ${proj.status ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400">${escapeHtml(proj.status)}</span>` : ''}
                 </div>
                 <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${escapeHtml(proj.description)}</p>
               </div>
@@ -579,9 +666,41 @@
           </div>
         `;
       }).join('');
+    }
 
-      // Render YouTube Channels
-      document.getElementById('channelsCountLabel').textContent = `${channels.length} Channels`;
+    function renderPortfolio() {
+      const { profile, channels, skills } = state;
+
+      document.title = `${profile.name} (${profile.handle}) — Portfolio`;
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profileHandle').textContent = profile.handle;
+      document.getElementById('profileStatus').textContent = profile.status;
+      document.getElementById('profileBio').textContent = profile.bio;
+      document.getElementById('metaLocation').textContent = profile.location;
+      document.getElementById('metaCollege').textContent = profile.college;
+
+      const avatarEl = document.getElementById('profileAvatar');
+      avatarEl.onerror = () => { avatarEl.onerror = null; avatarEl.src = DEFAULT_AVATAR; };
+      avatarEl.src = (profile.avatarUrl && profile.avatarUrl.trim()) ? profile.avatarUrl.trim() : DEFAULT_AVATAR;
+
+      const bannerEl = document.getElementById('profileBanner');
+      if (profile.bannerUrl && profile.bannerUrl.trim()) {
+        const probe = new Image();
+        probe.onload = () => {
+          bannerEl.style.backgroundImage = `url('${encodeURI(profile.bannerUrl.trim())}')`;
+        };
+        probe.onerror = () => {
+          bannerEl.style.backgroundImage = '';
+        };
+        probe.src = profile.bannerUrl.trim();
+      } else {
+        bannerEl.style.backgroundImage = '';
+      }
+
+      renderProjectFilters();
+      renderProjects();
+
+      document.getElementById('channelsCountLabel').textContent = `${channels.length} ${channels.length === 1 ? 'Channel' : 'Channels'}`;
       document.getElementById('channelsList').innerHTML = channels.map(ch => `
         <a href="${escapeAttr(ch.url)}" target="_blank" rel="noopener noreferrer"
            class="group p-3 rounded-xl bg-elevated/70 border border-white/5 hover:border-lavender/40 transition flex items-center justify-between gap-2">
@@ -593,7 +712,6 @@
         </a>
       `).join('');
 
-      // Render Skills
       document.getElementById('skillsCountLabel').textContent = `${skills.length} Tracked`;
       document.getElementById('skillsList').innerHTML = skills.map(sk => `
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-elevated border border-periwinkle/20 text-xs">
@@ -602,7 +720,6 @@
         </div>
       `).join('');
 
-      // Render Education & Interests
       document.getElementById('aboutContent').innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="p-3 rounded-xl bg-elevated/70 border border-white/5">
@@ -623,7 +740,6 @@
       `;
     }
 
-    // Secret Triggers (Triple tap avatar or Ctrl+Shift+E or footer lock)
     let tapCount = 0;
     let tapTimer = null;
     document.getElementById('secretTrigger').addEventListener('click', () => {
@@ -694,11 +810,15 @@
       document.getElementById('editHandle').value = state.profile.handle;
       document.getElementById('editStatus').value = state.profile.status;
       document.getElementById('editBio').value = state.profile.bio;
+      document.getElementById('editCollege').value = state.profile.college;
+      document.getElementById('editSchool').value = state.profile.school;
+      document.getElementById('editInterests').value = (state.profile.interests || []).join(', ');
       document.getElementById('editAvatarUrl').value = state.profile.avatarUrl || '';
       document.getElementById('editBannerUrl').value = state.profile.bannerUrl || '';
       document.getElementById('editPasscode').value = state.passcode;
 
       renderEditProjects();
+      renderEditChannels();
       renderEditSkills();
     }
 
@@ -708,7 +828,8 @@
         <div class="p-3 rounded-xl bg-canvas border border-borderMuted space-y-2">
           <div class="flex items-center justify-between gap-2">
             <input type="text" value="${escapeAttr(p.title)}" onchange="updateProjectField(${idx}, 'title', this.value)" placeholder="Title" class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-white outline-none" />
-            <input type="text" value="${escapeAttr(p.tag)}" onchange="updateProjectField(${idx}, 'tag', this.value)" placeholder="Tag" class="w-28 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-softLilac outline-none" />
+            <input type="text" value="${escapeAttr(p.tag)}" onchange="updateProjectField(${idx}, 'tag', this.value)" placeholder="Tag" class="w-24 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-softLilac outline-none" />
+            <input type="text" value="${escapeAttr(p.status || '')}" onchange="updateProjectField(${idx}, 'status', this.value)" placeholder="Status" class="w-24 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-slate-300 outline-none" />
             <button type="button" onclick="removeProjectRow(${idx})" class="text-slate-500 hover:text-rose-400 px-1">×</button>
           </div>
           <input type="text" value="${escapeAttr(p.description)}" onchange="updateProjectField(${idx}, 'description', this.value)" placeholder="Short description" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-slate-300 outline-none" />
@@ -741,6 +862,38 @@
       renderEditProjects();
     }
 
+    function renderEditChannels() {
+      const container = document.getElementById('editChannelsContainer');
+      container.innerHTML = state.channels.map((ch, idx) => `
+        <div class="p-3 rounded-xl bg-canvas border border-borderMuted space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(ch.name)}" onchange="updateChannelField(${idx}, 'name', this.value)" placeholder="Channel Name" class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-white outline-none" />
+            <input type="text" value="${escapeAttr(ch.role)}" onchange="updateChannelField(${idx}, 'role', this.value)" placeholder="Focus / Role" class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-softLilac outline-none" />
+            <button type="button" onclick="removeChannelRow(${idx})" class="text-slate-500 hover:text-rose-400 px-1">×</button>
+          </div>
+          <input type="text" value="${escapeAttr(ch.url)}" onchange="updateChannelField(${idx}, 'url', this.value)" placeholder="https://youtube.com/@..." class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-borderMuted text-slate-300 outline-none" />
+        </div>
+      `).join('');
+    }
+
+    function updateChannelField(idx, key, val) {
+      state.channels[idx][key] = val;
+    }
+
+    function addChannelRow() {
+      state.channels.push({
+        name: 'New Channel',
+        role: 'Content & Updates',
+        url: 'https://youtube.com/'
+      });
+      renderEditChannels();
+    }
+
+    function removeChannelRow(idx) {
+      state.channels.splice(idx, 1);
+      renderEditChannels();
+    }
+
     function renderEditSkills() {
       const container = document.getElementById('editSkillsContainer');
       container.innerHTML = state.skills.map((s, idx) => `
@@ -771,8 +924,16 @@
       state.profile.handle = document.getElementById('editHandle').value.trim() || '@master alien';
       state.profile.status = document.getElementById('editStatus').value.trim();
       state.profile.bio = document.getElementById('editBio').value.trim();
-      state.profile.avatarUrl = document.getElementById('editAvatarUrl').value.trim();
-      state.profile.bannerUrl = document.getElementById('editBannerUrl').value.trim();
+      state.profile.college = document.getElementById('editCollege').value.trim() || EMBEDDED_STATE.profile.college;
+      state.profile.school = document.getElementById('editSchool').value.trim() || EMBEDDED_STATE.profile.school;
+      const parsedInterests = document.getElementById('editInterests').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (parsedInterests.length) state.profile.interests = parsedInterests;
+
+      state.profile.avatarUrl = document.getElementById('editAvatarUrl').value.trim() || EMBEDDED_STATE.profile.avatarUrl;
+      state.profile.bannerUrl = document.getElementById('editBannerUrl').value.trim() || EMBEDDED_STATE.profile.bannerUrl;
       const newPass = document.getElementById('editPasscode').value.trim();
       if (newPass) state.passcode = newPass;
 
